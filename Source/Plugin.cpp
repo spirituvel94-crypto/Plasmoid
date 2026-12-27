@@ -63,7 +63,7 @@ struct Look : LookAndFeel_V4 {
   void drawRotarySlider(Graphics& g,int x,int y,int w,int h,float v,float a0,float a1,Slider& s) override {
     const Point<float> c(x+w*.5f,y+h*.5f); const float r=jmin(w,h)*.38f, a=a0+(a1-a0)*v;
     const auto col=Colour::fromHSV(std::fmod(.3f+v*.6f,1.f),.85f,1.f,1.f);
-    auto body=blob(c,r,t*2+(float)s.getName().hashCode()%7,.03f+v*.08f,3+(int)(v*5));
+    auto body=blob(c,r,t*2+(float)(s.getName().hashCode()%7),.03f+v*.08f,3+(int)(v*5));
     g.setGradientFill(ColourGradient(col.withAlpha(.85f),c.x,c.y,Colour(0xff12002b),c.x+r,c.y+r,true));
     g.fillPath(body); g.setColour(col); g.strokePath(body,PathStrokeType(1.5f));
     const auto d=c.getPointOnCircumference(r*.72f,a);
